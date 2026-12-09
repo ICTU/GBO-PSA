@@ -16,16 +16,18 @@ Tijdens pilots kan het programma referentiecomponenten of tijdelijke voorziening
 De realisatie volgt de [ontwerpprincipes](ontwerpprincipes.md). Vooral de principes *afspraken boven standaarden boven voorzieningen* en *decentraal wat kan, centraal wat moet* zijn bepalend.  
 Keuzes bij de uitwerking van het ontwerp, worden vastgelegd in *Architecture Decision Records* (ADR's).
 
+De realisatie behandelt de migratie naar post-quantumcryptografie als een ketenbrede veranderopgave. Iedere componenteigenaar inventariseert de cryptografische toepassingen en afhankelijkheden binnen de eigen verantwoordelijkheid, classificeert het quantumrisico en onderhoudt een migratieplan. Het programma zorgt voor een gemeenschappelijk kader, afstemming tussen de werkpakketten en aansluiting op de [Rijksbrede Quantumstrategie](https://open.overheid.nl/details/57da384d-87a3-404e-ba85-ab0ac57c82c4) en de [Europese routekaart voor de transitie naar post-quantumcryptografie](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography).
+
 ## Werkpakketten
 
 De werkpakketten groeperen samenhangende stelselfuncties. GBO-basis vormt het overkoepelende basiswerkpakket. EUDI-Wallet, OOTS en DvTP zijn kanaalwerkpakketten: zij werken de afspraken en voorzieningen voor een specifiek kanaal uit. Het globaal ontwerp bevat het overzicht van het bronontsluitingsmodel en de componentbeschrijvingen. Deze PSA herhaalt die informatie niet.
 
 | Werkpakket&nbsp;&nbsp; | Stelselfuncties | Belangrijkste resultaten | Belangrijkste afhankelijkheden |
 |---|---|---|---|
-| **GBO-basis** | S04 tot en met S07, S09 en S10 | Aansluitvoorwaarden.<br>Bronontsluiting-API en dienstencatalogus.<br>Autorisatieprofiel en policy-governance.<br>Logging- en traceprofiel.<br>Semantische kaders. | FDS en GDI.<br>Standaardisering van het API-profiel.<br>Beheerkeuzes voor beleid en catalogi. |
-| **EUDI-Wallet** | S03 tot en met S05, S09 tot en met S11 | Attestation rulebooks.<br>PubEAA- en ASI-profielen.<br>Mappings.<br>Signing, status en intrekking.<br>Technische functies voor uitgifte en verificatie. | eIDAS2/ARF.<br>Nationale EUDI-Wallet-governance.<br>Certificering.<br>Rolverdeling tussen bronhouders en QTSP's. |
-| **OOTS** | S04, S05 en S07 tot en met S10 | Koppelvlak met OOTS-V.<br>Optionele OOTS-adapter.<br>Semantische mappings naar SDG-EDM.<br>Aansluiting op de dienstverlening van bNC SDG.<br>Logging over de keten. | Basisinrichting OOTS.<br>Nationale SDG-governance.<br>Afspraken over mapping en beheer. |
-| **DvTP** | S01 tot en met S07, S09 en S10 | Toestemmingsmodel en -voorziening.<br>Pseudonimiseringsintegratie.<br>Toelatingsmodel voor private partijen.<br>Dienstregistratie.<br>Autorisatiebeleid. | Wet- en regelgeving.<br>Toezicht.<br>Beheer van de toestemmingsvoorziening.<br>Aansluiting op BSNk PP.<br>Governance voor privaat vertrouwen. |
+| **GBO-basis** | S04 tot en met S07, S09 en S10 | Aansluitvoorwaarden.<br>Bronontsluiting-API en dienstencatalogus.<br>Autorisatieprofiel en policy-governance.<br>Logging- en traceprofiel.<br>Semantische kaders.<br>Gemeenschappelijk kader voor cryptografische inventarisatie, risicoclassificatie en PQC-migratie. | FDS en GDI.<br>Standaardisering van het API-profiel.<br>Beheerkeuzes voor beleid en catalogi.<br>Rijksbrede en Europese PQC-kaders en gereedheid van ketenpartners. |
+| **EUDI-Wallet** | S03 tot en met S05, S09 tot en met S11 | Attestation rulebooks.<br>PubEAA- en ASI-profielen.<br>Mappings.<br>Signing, status en intrekking.<br>Technische functies voor uitgifte en verificatie.<br>Migratiepad voor signing, walletbinding en vertrouwensketens. | eIDAS2/ARF.<br>Nationale EUDI-Wallet-governance.<br>Certificering.<br>Rolverdeling tussen bronhouders en QTSP's.<br>Beschikbaarheid van aangewezen quantumveilige profielen. |
+| **OOTS** | S04, S05 en S07 tot en met S10 | Koppelvlak met OOTS-V.<br>Optionele OOTS-adapter.<br>Semantische mappings naar SDG-EDM.<br>Aansluiting op de dienstverlening van bNC SDG.<br>Logging over de keten.<br>Afstemming van cryptografische profielmigratie op OOTS/eDelivery. | Basisinrichting OOTS.<br>Nationale SDG-governance.<br>Afspraken over mapping en beheer.<br>Gereedheid van OOTS-V, AS4/e-Delivery en Europese ketenpartners. |
+| **DvTP** | S01 tot en met S07, S09 en S10 | Toestemmingsmodel en -voorziening.<br>Pseudonimiseringsintegratie.<br>Toelatingsmodel voor private partijen.<br>Dienstregistratie.<br>Autorisatiebeleid.<br>Migratiepad voor pseudonimisering, vertrouwen, autorisatie en gegevensuitwisseling. | Wet- en regelgeving.<br>Toezicht.<br>Beheer van de toestemmingsvoorziening.<br>Aansluiting op BSNk PP.<br>Governance voor privaat vertrouwen.<br>PQC-gereedheid van deelnemers en leveranciers. |
 
 ## Werkpakket GBO-basis
 
@@ -42,6 +44,8 @@ Dit werkpakket legt de herbruikbare basis voor alle interactiepatronen.
 - kaders voor begrippen, schema's, kwaliteit en mappings.
 - model en koppelvlak voor de bronconfiguratie.
 - afspraken over validatie, versiebeheer, publicatie en raadpleging van deze configuratie.
+- gemeenschappelijk model voor cryptografische inventarisatie en quantumrisicoclassificatie.
+- cryptografische profielen, overgangsafspraken en een ketenroadmap voor migratie naar aangewezen quantumveilige cryptografie.
 
 ### Op te leveren of aan te passen voorzieningen
 
@@ -66,6 +70,7 @@ Dit werkpakket maakt attestatie-uitgifte mogelijk en ondersteunt QTSP's.
 - profielen voor uitgifte, verificatie, retrieval, walletbinding, signing, status en intrekking.
 - schema's en mappings per attestatietype.
 - toelatings- en certificeringseisen.
+- overgangsprofielen en migratieafspraken voor signing, walletbinding, status, intrekking en vertrouwensketens.
 
 ### Inrichtingsvarianten
 
@@ -89,6 +94,7 @@ Dit werkpakket koppelt de decentrale bronontsluiting aan de Basisinrichting OOTS
 - beheerproces voor gegevensdiensten en semantische mappings naar SDG-EDM, inclusief de bronconfiguratie waarmee de bronhouder bepaalt welke mapping voor een gegevensdienst wordt toegepast.
 - aansluiting op de dienstverlening van bNC SDG voor het publiceren van beschikbare bewijsdiensten. Deze publicatiefunctie valt buiten het bronontsluitingsmodel.
 - verdeling van verantwoordelijkheden bij fouten, wijzigingen en incidenten.
+- verdeling van verantwoordelijkheden voor cryptografische profielmigratie en restrisico's aan de grens met OOTS-V en AS4/e-Delivery.
 
 ### Afbakening
 
@@ -122,6 +128,7 @@ Productiegebruik is pas mogelijk als wet- en regelgeving voldoende duidelijkheid
 - toelatingsmodel voor private dienstverleners.
 - registratie van diensten, doelen en toegestane gegevensvragen.
 - autorisatiebeleid en governance voor wijzigingen.
+- migratieafspraken voor pseudonimisering, certificaten, autorisatiebewijzen en transport- en berichtbeveiliging.
 
 ## Impact op betrokken partijen
 
@@ -136,6 +143,7 @@ Een bronhouder realiseert of gebruikt:
 - logging volgens het vastgestelde profiel.
 - een beschrijving van gegevensdiensten, schema's en kwaliteit en de bronconfiguratie waarmee wordt vastgelegd hoe deze gegevens via de verschillende gegevensstromen worden aangeboden.
 - beheerprocessen voor aansluiting, wijzigingen en incidenten.
+- een actuele cryptografie-inventaris, quantumrisicoclassificatie en migratieplan voor de componenten en gegevensdiensten binnen de eigen verantwoordelijkheid.
 
 Een bronhouder kan referentiecomponenten gebruiken en eventueel onderdelen van de referentievertaallaag inzetten. Functioneel gelijkwaardige alternatieven zijn ook mogelijk. De bronhouder beheert hiervoor een decentraal configuratiecomponent. De technische implementatie daarvan is vrij, zolang deze voldoet aan de vastgestelde functionele eisen en koppelvlakken.
 De bronhouder moet altijd voldoen aan de vastgestelde afspraken, standaarden en koppelvlakken.
@@ -149,6 +157,7 @@ De PSA legt nog niet vast hoe attestatie-uitgifte binnen het EUDI-Wallet-kanaal 
 - de benodigde gegevens via andere kanalen bij de bron ophalen om attestaties uit te geven. Dit valt buiten de scope van het programma GBO.
 
 Een QTSP die de centrale ASI-provider gebruikt, moet aansluiten volgens de EUDI-afspraken en -standaarden.
+De QTSP stemt het migratiepad voor signing, status, intrekking en vertrouwensketens af met de ASI-provider, bronhouders en de nationale EUDI-Wallet-governance.
 
 ### Basisinrichting OOTS
 
@@ -161,6 +170,7 @@ Voor deze aansluiting op de Basisinrichting OOTS zijn de volgende onderdelen nod
 - afspraken over autorisatie, logging en verantwoording op die grens.
 - afspraken over gebruik en beheer van de semantische mapping tussen de gegevensmodellen van de bronhouder en SDG-EDM.
 - aansluiting op de dienstverlening van bNC SDG voor publicatie van bewijsdiensten.
+- afspraken over ondersteunde cryptografische profielen, migratieplanning en restrisico's aan de grens met OOTS-V en AS4/e-Delivery.
 
 ### Private dienstverlener
 
@@ -171,6 +181,7 @@ Een private dienstverlener die wil deelnemen aan het DvTP-kanaal, moet:
 - de burger een volwaardig alternatief bieden om de gegevens aan te leveren.
 - gegevens volgens de dienstencatalogus uitvragen.
 - gegevensverzoeken volgens de afgesproken koppelvlakspecificatie uitvoeren.
+- de eigen cryptografische toepassingen en ketenafhankelijkheden inventariseren en de vastgestelde overgang naar quantumveilige profielen ondersteunen.
 
 ## Landing in bestaande stelsels en beheerorganisaties
 
@@ -191,6 +202,7 @@ Gedurende de ontwikkeling onderzoekt het programma waar de verschillende compone
 | OOTS-koppelvlak en adapter | Nationale SDG/OOTS-governance | Beheer rond Basisinrichting OOTS en betrokken bronontsluiting | Functiegrenzen en beheerder |
 | Toestemmingsvoorziening | DvTP/GDI/FDS, afhankelijk van wetgeving | Landelijke beheerorganisatie nader te bepalen | Juridische grondslag, toezicht en beheer |
 | Pseudonimiseringsaansluiting | GDI/BSNk-governance | Logius/BSNk | Deelnemersrollen en integratieprofiel |
+| PQC-kader en cryptografische overgangsprofielen | Rijksbrede governance voor quantumveilige cryptografie, FDS/GDI en betrokken kanaalgovernance | Beheer verdeeld over de verantwoordelijke standaard- en componentbeheerders, onder een gemeenschappelijk migratiekader | Eigenaarschap van risicoclassificatie, ketenroadmap, profielkeuze en restrisico |
 | Referentiecomponenten | Programmagovernance tijdens ontwikkeling | Overdracht per component | Acceptatiecriteria en exitplan |
 
 ## Fasering
@@ -201,3 +213,5 @@ Gedurende de ontwikkeling onderzoekt het programma waar de verschillende compone
 4. **Standaardiseren en beleggen:** de betrokken partijen stellen afspraken en profielen vast en wijzen beheerorganisaties aan.
 5. **Productierijp maken:** de betrokken partijen richten audits, serviceniveaus, continuïteit, financiering, ondersteuning en toezicht in.
 6. **Overdragen en opschalen:** het programma draagt programmavoorzieningen over of faseert deze uit. Daarna kunnen deelnemers gecontroleerd aansluiten.
+
+Voor post-quantumcryptografie gelden aanvullend de mijlpalen uit de Rijksbrede Quantumstrategie: cryptografisch risicomanagement en beleid zijn direct nodig; inventarisatie, migratieplanning en voorbereiding van praktijkproeven worden zo vroeg mogelijk ingericht; gebruiksscenario's met een hoog risico zijn uiterlijk eind 2030 gemigreerd en die met een gemiddeld risico uiterlijk eind 2035. Het programma herijkt deze planning periodiek op basis van het actuele dreigingsbeeld, beschikbare standaarden en de gereedheid van ketenpartners.

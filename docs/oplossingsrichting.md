@@ -19,6 +19,7 @@ Daaruit volgen de volgende consequenties voor de PSA:
 | Bronhouders of QTSP's kunnen attestaties voor een EUDI-Wallet uitgeven. | S10 en S11 |
 | Gegevensdeling met private dienstverleners vereist een geldige grondslag en, waar nodig, pseudonimisering. | S01 tot en met S05 |
 | De gegevensuitwisseling is over de hele keten herleidbaar en controleerbaar. | F8 en S09 |
+| Cryptografische toepassingen en ketenafhankelijkheden zijn inventariseerbaar, risicogeclassificeerd en beheerst vervangbaar, met een migratiepad naar aangewezen quantumveilige standaarden. | D-04, D-10, D-12, F1, F3, F5, F7 en F8 |
 | Het bronontsluitingsmodel bouwt waar mogelijk voort op bestaande afsprakenstelsels, standaarden en voorzieningen. | Ontwerpprincipes en realisatiestrategie |
 
 ## Afbakening tussen globaal ontwerp en PSA

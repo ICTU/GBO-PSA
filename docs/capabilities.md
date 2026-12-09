@@ -33,6 +33,7 @@ Geldige toestemming en de bijbehorende doelbinding machineleesbaar vastleggen en
 - het register bevat geen BSN als een pseudonieme identificatie volstaat.
 - alleen de burger en bevoegde componenten hebben toegang tot toestemming. Deze componenten gebruiken de informatie voor autorisatie of verantwoording.
 - bewaartermijnen en verwijdering sluiten aan op juridische eisen en auditeisen.
+- vertrouwelijkheid en bewijsbaarheid van toestemmingsrecords blijven gedurende de vereiste bewaar- en geldigheidstermijn geborgd. De toegepaste cryptografie volgt het risicogestuurde migratiepad van het bronontsluitingsmodel.
 
 **Afspraken en standaarden**
 
@@ -108,6 +109,7 @@ De burger op een passend niveau identificeren en voorkomen dat onbevoegde afneme
 - pseudoniemen voor verschillende partijen of contexten zijn niet onderling koppelbaar.
 - de inrichting voert identiteitsvertaling alleen uit voor een toegestane dienst en gegevensvraag.
 - de inrichting beheert identiteitsgegevens en sleutelmateriaal volgens hoge beveiligingseisen.
+- cryptografische middelen voor pseudonimisering en identity matching zijn geïnventariseerd, risicogeclassificeerd en vervangbaar. Sleutelrotatie en migratie behouden de vereiste partijbinding en niet-koppelbaarheid.
 - als een erkend buitenlands of wallet-gebaseerd middel geen BSN bevat, gebruikt de inrichting eerst een gecontroleerd identity-matchingproces. Pas daarna kan de bron persoonsgegevens bevragen.
 
 **Afspraken en standaarden**
@@ -115,6 +117,7 @@ De burger op een passend niveau identificeren en voorkomen dat onbevoegde afneme
 - betrouwbaarheidsniveaus en toegestane authenticatiemiddelen.
 - aansluitprofiel voor de pseudonimiseringsvoorziening.
 - regels voor sleutelbeheer, partijbinding en levenscyclus.
+- een migratieprofiel voor cryptografische middelen, inclusief overgangsperioden, sleutelrotatie, terugrol en uitfasering.
 - eisen aan identity matching, inclusief foutafhandeling en eventuele menselijke tussenkomst.
 
 **Functionele voorzieningen**
@@ -129,6 +132,7 @@ De burger op een passend niveau identificeren en voorkomen dat onbevoegde afneme
 - beheer van pseudonieme verwijzingen en koppeling met toestemming.
 - positie en governance van identity matching.
 - betrouwbaarheidsprofiel per interactiepatroon.
+- quantumrisicoklasse en migratiepad voor pseudonimisering, identity matching en bijbehorend sleutelmateriaal.
 
 ## S04 — Organisatie-authenticatie & Vertrouwensstelsel
 
@@ -139,6 +143,7 @@ Vaststellen dat deelnemende organisaties en systemen de juiste identiteit hebben
 
 - deelname vereist een voorafgaande toelatingsbeslissing.
 - organisaties en systemen gebruiken erkende identifiers en certificaten.
+- certificaatketens, vertrouwensankers en verificatiecomponenten ondersteunen de vastgestelde overgang tussen klassieke, hybride en quantumveilige cryptografische profielen.
 - de inrichting koppelt de technische identiteit aan de toegelaten juridische organisatie en rol.
 - vertrouwensankers en deelnemersstatus zijn machineleesbaar controleerbaar.
 - schorsing of beëindiging leidt tijdig tot intrekking van de toegang.
@@ -151,6 +156,7 @@ Vaststellen dat deelnemende organisaties en systemen de juiste identiteit hebben
 
 - aansluitvoorwaarden per deelnemersgroep.
 - certificaat- en trust-anchorprofielen.
+- afspraken over cryptografische inventarisatie, profielmigratie, compatibiliteitsvensters, intrekking en uitfasering van certificaatketens en vertrouwensankers.
 - koppeling tussen OIN, KvK-nummer en Europese identifiers waar nodig.
 - periodieke herbeoordeling, toezicht, schorsing en beëindiging.
 - hergebruik van FDS Poortwachter en Marktmeester waar deze functies beschikbaar en passend zijn.
@@ -169,6 +175,7 @@ Vaststellen dat deelnemende organisaties en systemen de juiste identiteit hebben
 - stelsel en beheerorganisatie voor private dienstverleners.
 - verdeling van verantwoordelijkheden tussen FDS, GDI, sectorale stelsels en Europese governance.
 - eenduidige koppeling van organisatie-identifiers.
+- afstemming van het migratiepad met PKIoverheid, FDS/FSC, Europese vertrouwenslijsten en andere externe vertrouwensinfrastructuur.
 
 ## S05 — Autorisatie
 
@@ -184,6 +191,7 @@ Iedere gegevensvraag toetsen aan identiteit, dienst, doel, grondslag, gegevenssc
 - de beslissing kan afzonderlijke gegevens of velden toestaan of weigeren.
 - logging legt de beleidsversie, relevante context en beslissing vast.
 - een PEP weigert standaard bij ontbrekende of onbetrouwbare beslisinformatie.
+- PEP, PDP en PIP kunnen autorisatievragen, tokens en bevoegdheidsbewijzen volgens de vastgestelde cryptografische profielen verifiëren. Een onbekend, uitgefaseerd of niet-toegestaan profiel leidt tot weigering.
 - de interface en het beleid zijn productonafhankelijk.
 
 **Afspraken en standaarden**
@@ -193,6 +201,7 @@ Iedere gegevensvraag toetsen aan identiteit, dienst, doel, grondslag, gegevenssc
 - regels voor foutafhandeling, time-outs en fail-safe gedrag.
 - aansluiting van PIP-bronnen.
 - verificatie- en testregels voor beleidsbeslissingen.
+- regels voor cryptografische profielmigratie, compatibiliteitsvensters en het voorkomen van downgrade-aanvallen binnen de autorisatieketen.
 
 **Functionele voorzieningen**
 
@@ -205,6 +214,7 @@ Iedere gegevensvraag toetsen aan identiteit, dienst, doel, grondslag, gegevenssc
 - centrale, decentrale of hybride PDP-inrichting.
 - definitief autorisatieprofiel voor vragen en beslissingen binnen het bronontsluitingsmodel.
 - locatie van identiteitsvertaling ten opzichte van de beleidsbeslissing.
+- overgang van autorisatiecomponenten en bevoegdheidsbewijzen naar aangewezen quantumveilige cryptografische profielen.
 
 ## S06 — Beleidsbeheer & -distributie
 
@@ -217,6 +227,7 @@ Autorisatiebeleid bestuurlijk beheren, testen, vaststellen en publiceren. Autori
 - ieder beleid heeft een inhoudelijke eigenaar, goedkeurder, ingangsdatum en wijzigingshistorie.
 - tests valideren wijzigingen vóór publicatie. De tests omvatten positieve, negatieve en regressietests.
 - de ontvanger kan de authenticiteit en integriteit van gepubliceerde beleidssets controleren.
+- gesigneerde beleidssets blijven gedurende hun geldigheid controleerbaar en kunnen beheerst opnieuw worden ondertekend wanneer een cryptografisch profiel wordt vervangen of uitgefaseerd.
 - autorisatiecomponenten kunnen betrouwbaar een geldige beleidsversie verkrijgen. Bij storingen vallen zij gecontroleerd terug.
 - een spoedprocedure en terugrolprocedure zijn beschikbaar.
 
@@ -226,6 +237,7 @@ Autorisatiebeleid bestuurlijk beheren, testen, vaststellen en publiceren. Autori
 - formeel wijzigingsproces.
 - open formaat en distributieprofiel voor gesigneerde beleidssets.
 - regels voor versiecompatibiliteit, activering en terugrol.
+- regels voor sleutel- en profielvervanging, herondertekening en uitfasering van cryptografische mechanismen.
 - een menselijk leesbare publicatie die uit dezelfde vastgestelde beleidsbron is afgeleid.
 
 **Functionele voorzieningen**
@@ -241,6 +253,7 @@ Autorisatiebeleid bestuurlijk beheren, testen, vaststellen en publiceren. Autori
 - operationele beheerder.
 - definitieve taal, verpakking en distributiestandaard.
 - ruimte voor aanvullend bronhouder- of sectorspecifiek beleid.
+- overgangsstrategie voor ondertekening en verificatie van beleidssets.
 
 ## S07 — Gegevensontsluiting
 
@@ -253,6 +266,8 @@ Bronhouders gegevens laten aanbieden via één generieke en herbruikbare bronont
 - de API ondersteunt vooraf geregistreerde, selectieve gegevensvragen.
 - iedere gegevensvraag verwijst eenduidig naar een dienst in de dienstencatalogus.
 - het koppelvlak ondersteunt de autorisatie- en loggingeisen van S05 en S09.
+- transport- en berichtbeveiliging gebruiken een beheerd en vervangbaar cryptografisch profiel dat past bij de risicoklasse en vereiste vertrouwelijkheidsduur van de gegevensdienst.
+- profielmigratie vindt ketenbreed en getest plaats. Profielonderhandeling voorkomt ongecontroleerde terugval naar een zwakker cryptografisch profiel.
 - gepubliceerde informatie beschrijft schema's, versies, foutmeldingen en beschikbaarheidskenmerken.
 - de bronhouder kan nieuwe diensten in beginsel via de bronconfiguratie toevoegen, in samenhang met de bijbehorende dienstregistratie, schema's, mappings en het toepasselijke beleid.
 - de referentievertaallaag is optionele en vervangbare ondersteuning. De vertaallaag is geen verplichte centrale route.
@@ -260,6 +275,7 @@ Bronhouders gegevens laten aanbieden via één generieke en herbruikbare bronont
 **Afspraken en standaarden**
 
 - FSC voor veilige federatieve connectiviteit waar passend.
+- actuele overheidsprofielen voor transport-, bericht- en organisatie-authenticatie, inclusief de aangewezen quantumveilige of hybride overgangsprofielen.
 - een vastgesteld API-profiel voor selectieve bevraging, met GraphQL als voorgestelde invulling.
 - DCAT-AP-NL voor catalogusbeschrijvingen waar van toepassing.
 - aansluitvoorwaarden, serviceniveaus en versiebeleid.
@@ -278,6 +294,7 @@ Bronhouders gegevens laten aanbieden via één generieke en herbruikbare bronont
 - beheer van de dienstencatalogus.
 - eisen en exitstrategie voor de referentievertaallaag.
 - verhouding tussen centrale en sectorspecifieke dienstregistratie.
+- cryptografische profielen, overgangsperioden en ketenbrede conformiteits- en interoperabiliteitseisen voor de bronontsluiting.
 
 ## S08 — OOTS-adapter
 
@@ -289,6 +306,7 @@ De decentrale bronontsluiting via een optionele kanaalvoorziening aansluiten op 
 - de OOTS-adapter koppelt aan het nationale koppelvlak van OOTS-V.
 - OOTS-verzoeken gebruiken dezelfde generieke autorisatie- en loggingfuncties als andere gegevensvragen.
 - de Basisinrichting OOTS blijft verantwoordelijk voor protocolvertaling, transport, discovery en Europese procesinteractie.
+- de OOTS-adapter en het nationale koppelvlak maken hun cryptografische afhankelijkheden en ondersteunde profielen expliciet. De migratie sluit aan op het migratiepad van OOTS-V, AS4/e-Delivery en de betrokken Europese infrastructuur.
 - indien de bronhouder voor de betreffende gegevensdienst een semantische mapping heeft geconfigureerd, vertaalt de OOTS-adapter de brongegevens naar het overeengekomen SDG-EDM-formaat. De adapter gebruikt hiervoor de instellingen uit de bronconfiguratie.
 - bronhouders zijn niet afhankelijk van implementatiedetails van AS4/e-Delivery.
 - bronhouders publiceren hun beschikbare bewijsdiensten via de dienstverlening van bNC SDG. Het bronontsluitingsmodel bevat hiervoor geen voorziening.
@@ -301,6 +319,7 @@ De decentrale bronontsluiting via een optionele kanaalvoorziening aansluiten op 
 - AS4/e-Delivery en discoveryprofielen aan de kant van de Basisinrichting OOTS.
 - nationaal koppelvlak tussen OOTS-V en de decentrale bronontsluiting.
 - beheerafspraken voor mappings en gegevensdiensten.
+- beheerafspraken voor cryptografische profielmigratie en de gereedheid van OOTS-V, AS4/e-Delivery en het nationale koppelvlak.
 
 **Functionele voorzieningen**
 
@@ -313,6 +332,7 @@ De decentrale bronontsluiting via een optionele kanaalvoorziening aansluiten op 
 - precieze inrichting van het koppelvlak tussen OOTS-V en de optionele OOTS-adapter.
 - beheer en financiering van de aanpassing.
 - aansluiting van dienstinformatie op de dienstverlening van bNC SDG.
+- verdeling van verantwoordelijkheid en restrisico wanneer externe OOTS- of eDelivery-componenten niet tijdig het vereiste cryptografische profiel ondersteunen.
 
 ## S09 — Logging, Audit & Traceerbaarheid
 
@@ -326,6 +346,8 @@ Gegevensvragen en relevante beslissingen over de hele keten herleidbaar maken. D
 - logging bevat niet meer persoonsgegevens dan noodzakelijk.
 - autorisatiebeslissingen verwijzen naar de toegepaste beleidsversie en relevante informatie over de grondslag.
 - maatregelen beschermen loggegevens tegen ongeautoriseerde wijziging en verwijdering.
+- de logging legt vast welk cryptografisch profiel en welke relevante sleutel- of certificaatversie bij een gebeurtenis zijn toegepast.
+- cryptografisch integriteits- en authenticiteitsbewijs blijft gedurende de vereiste bewijs- en bewaartermijn controleerbaar. Waar nodig ondersteunt het beheer bewijsvernieuwing of herondertekening vóór uitfasering van een profiel.
 - afspraken regelen bewaartermijnen, toegang, inzage en vernietiging expliciet.
 - centrale aggregatie is alleen toegestaan als noodzaak, grondslag en privacymaatregelen zijn aangetoond.
 
@@ -336,6 +358,7 @@ Gegevensvragen en relevante beslissingen over de hele keten herleidbaar maken. D
 - gestandaardiseerde correlatie- en tracecontext.
 - uniform gebeurtenismodel en minimale auditset.
 - afspraken voor tijdsynchronisatie, integriteit, bewaartermijnen en incidentonderzoek.
+- afspraken voor cryptografische bewijsvernieuwing, profielmigratie en verificatie van historisch auditbewijs.
 
 **Functionele voorzieningen**
 
@@ -348,6 +371,7 @@ Gegevensvragen en relevante beslissingen over de hele keten herleidbaar maken. D
 - centraal of federatief inzagemodel voor burgers.
 - noodzaak en inrichting van centrale auditaggregatie.
 - definitief profiel op LDV en tracecontext voor het bronontsluitingsmodel.
+- cryptografische bescherming en bewijsvernieuwing voor log- en auditgegevens met een lange bewaartermijn.
 
 ## S10 — Semantiek & Gegevenscatalogus
 
@@ -409,6 +433,8 @@ Brongegevens beschikbaar maken als PubEAA voor een EUDI-Wallet. Ook ondersteunt 
 - een optionele voorziening voor PubEAA-uitgifte kan de technische uitgifte via OpenID4VCI ondersteunen. De bronhouder blijft juridisch en inhoudelijk verantwoordelijk voor de uitgifte; het programma GBO en de voorziening zijn geen PubEAA-verstrekker.
 - een ASI-provider biedt gestandaardiseerde verify- en, waar toegestaan, retrievefuncties aan QTSP's.
 - uitgifte, verificatie en retrieval gebruiken passende authenticatie, autorisatie en logging.
+- signing, walletbinding, status, intrekking en de verbindingen met QTSP's en ASI-providers ondersteunen een beheerste overgang naar aangewezen hybride of quantumveilige cryptografische profielen.
+- een attestatie blijft gedurende haar geldigheidsduur verifieerbaar. Profiel- of sleuteluitfasering leidt waar nodig tot intrekking, heruitgifte of een andere in het rulebook vastgelegde overgangsmaatregel.
 - attestaties volgen een vastgesteld attestation rulebook en schema.
 - afspraken regelen binding aan burger en wallet, signing, status, intrekking en geldigheid.
 - centrale, decentrale en federatieve varianten blijven mogelijk als zij aan dezelfde koppelvlakken en eisen voldoen.
@@ -421,6 +447,7 @@ Brongegevens beschikbaar maken als PubEAA voor een EUDI-Wallet. Ook ondersteunt 
 - SD-JWT VC en mdoc waar voorgeschreven of passend.
 - ETSI TS 119 478 V1.1.1 voor de inrichting van de ASI-provider voor QTSP's.
 - ETSI-profielen voor gekwalificeerde zegels en vertrouwensdiensten.
+- door de nationale EUDI-Wallet- en eIDAS-governance aangewezen cryptografische overgangs- en quantumveilige profielen.
 - attestation rulebooks en profielen voor status en intrekking.
 
 **Functionele voorzieningen**
@@ -437,6 +464,7 @@ Brongegevens beschikbaar maken als PubEAA voor een EUDI-Wallet. Ook ondersteunt 
 - beheerder van generieke technische voorzieningen.
 - verdeling van verantwoordelijkheden tussen bronhouder, voorziening voor PubEAA-uitgifte, ASI-provider en QTSP.
 - certificering en opname in vertrouwenslijsten.
+- migratiepad voor signing, walletbinding, status, intrekking en de vertrouwensketen van PubEAA-, QEAA- en ASI-dienstverlening.
 - voorwaarden voor attestatie-uitgifte op basis van claims die zijn afgeleid van authentieke brongegevens. Dit omvat eigenaarschap, versiebeheer van de regel en verantwoordelijkheid voor de resulterende claim.
 - startpunt en gebruikersreis voor de uitgifte.
 
@@ -446,12 +474,12 @@ Brongegevens beschikbaar maken als PubEAA voor een EUDI-Wallet. Ook ondersteunt 
 |---|---|---|
 | S01 | Grondslag en governance voor toestemming bij DvTP | Toestemmingsmodel, PIP-profiel en beheerder |
 | S02 | Vrijwilligheid, alternatief en toezicht | Portaalinrichting en UX-profiel |
-| S03 | Governance identity matching | Pseudonimiserings- en identity-matchingintegratie |
-| S04 | Toelatingsmodel private partijen en governance van vertegenwoordiging | Vertrouwensprofiel, identifierkoppeling en verificatie van bevoegdheidsbewijzen |
-| S05 | Verantwoordelijkheid voor beslisbeleid | Autorisatieprofiel en componentinrichting |
-| S06 | Eigenaarschap van policy-governance | Open policyformaat, distributie en beheer |
-| S07 | Beheer van diensten en aansluitvoorwaarden | API-profiel, dienstencatalogus en vertaallaag |
-| S08 | Verdeling van verantwoordelijkheden met OOTS-governance | Koppelvlak OOTS-V en mappingbeheer |
-| S09 | Inzage- en verantwoordingsmodel | LDV- en traceprofiel |
+| S03 | Governance identity matching | Pseudonimiserings- en identity-matchingintegratie, sleutelbeheer en PQC-migratiepad |
+| S04 | Toelatingsmodel private partijen en governance van vertegenwoordiging | Vertrouwensprofiel, identifierkoppeling, verificatie van bevoegdheidsbewijzen en migratie van certificaatketens |
+| S05 | Verantwoordelijkheid voor beslisbeleid | Autorisatieprofiel, componentinrichting en overgang van cryptografische profielen |
+| S06 | Eigenaarschap van policy-governance | Open policyformaat, distributie, beheer en herondertekening bij profielmigratie |
+| S07 | Beheer van diensten en aansluitvoorwaarden | API-profiel, dienstencatalogus, vertaallaag en ketenbrede cryptografische profielmigratie |
+| S08 | Verdeling van verantwoordelijkheden met OOTS-governance | Koppelvlak OOTS-V, mappingbeheer en afstemming met het externe PQC-migratiepad |
+| S09 | Inzage- en verantwoordingsmodel | LDV- en traceprofiel en langdurige controleerbaarheid van cryptografisch bewijs |
 | S10 | Federatieve semantische governance | Catalogus, schema- en mappingbeheer |
-| S11 | Juridische rolverdeling en certificering | PubEAA-/ASI-profielen en technische voorzieningen |
+| S11 | Juridische rolverdeling en certificering | PubEAA-/ASI-profielen, technische voorzieningen en migratie van signing en vertrouwensketens |

@@ -14,6 +14,7 @@ De inrichting voldoet aan de volgende eisen:
 - de inrichting behandelt identiteit, rol of hoedanigheid en bevoegdheid als afzonderlijke aspecten. Een vastgestelde identiteit geeft niet automatisch bevoegdheid voor een handeling.
 - als een actor namens een andere persoon of organisatie handelt, kan de inrichting de vertegenwoordigingsrelatie aantoonbaar vaststellen. De relatie bevat rol, reikwijdte en geldigheid. De autorisatie kan deze relatie als context gebruiken.
 - trust anchors, certificaten en vertrouwenslijsten hebben centraal of federatief beheer en zijn machineleesbaar raadpleegbaar.
+- certificaten, sleutels, trust anchors en vertrouwenslijsten ondersteunen een beheerste overgang tussen vastgestelde klassieke, hybride en quantumveilige cryptografische profielen.
 - de vertrouwensarchitectuur is niet afhankelijk van één soort identiteits- of bevoegdheidsbewijs. Gestandaardiseerde verificatie ondersteunt verschillende erkende registers, vertrouwensdiensten en wallet-gebaseerde bewijzen.
 - alleen partijen en componenten met een wettelijke grondslag verwerken het BSN.
 - andere afnemers ontvangen een partijspecifieke identiteit of pseudoniem.
@@ -41,6 +42,7 @@ De inrichting voldoet aan de volgende eisen:
 - de bronhouder blijft verantwoordelijk voor de beschikbaarheid, juistheid en actualiteit van de brongegevens.
 - de referentievertaallaag ondersteunt bronhouders die het gekozen API-profiel nog niet rechtstreeks kunnen aanbieden. Deze optionele referentiecomponent blijft vervangbaar.
 - de standaard gegevensstroom bevat geen tijdelijke opslag. Tijdelijke opslag is alleen toegestaan met een expliciete motivering.
+- transport- en berichtbeveiliging zijn gekoppeld aan de risicoklasse en vereiste vertrouwelijkheidsduur van de gegevensdienst. Het cryptografische profiel kan onafhankelijk van het functionele API-contract worden vervangen.
 
 ## F4 — Semantiek & Eenheid van Taal
 
@@ -64,6 +66,7 @@ De inrichting voldoet aan de volgende eisen:
 - de levering bevat herkomst, bronhouder, tijdstip en relevante versie-informatie, of legt deze informatie aantoonbaar vast.
 - de inrichting valideert berichten en attestaties vóór uitlevering tegen het toepasselijke schema.
 - de inrichting past cryptografische integriteit en authenticiteit toe als het interactiepatroon dat vereist.
+- cryptografische integriteits- en authenticiteitsbewijzen blijven controleerbaar gedurende de vereiste geldigheids- of bewaartermijn.
 - afnemers kunnen fouten of vermoedelijke onjuistheden via een gestandaardiseerd proces terugmelden. Deze eis geldt niet voor OOTS, waarvoor expliciet geen terugmelding is voorzien.
 - iedere terugmelding is herleidbaar tot de betreffende gegevenslevering, zonder onnodige verspreiding van persoonsgegevens.
 
@@ -89,6 +92,7 @@ Daarbij gelden de volgende eisen:
 - adapters verzorgen alleen integratie, protocolomzetting en semantische mapping. Zij nemen geen impliciete verantwoordelijkheid van bronhouders over.
 - ieder koppelvlak en interactiepatroon beschrijft foutafhandeling, time-outs en gedeeltelijke beschikbaarheid.
 - patroonafhankelijke logica blijft buiten de generieke bronontsluiting-API.
+- externe adapters maken hun cryptografische mogelijkheden, afhankelijkheden en overgangsbeperkingen expliciet, zodat cryptografische wijzigingen over de keten kunnen worden afgestemd.
 
 ## F8 — Beheer & Continuïteit
 
@@ -101,6 +105,8 @@ De inrichting voldoet aan de volgende eisen:
 - configuraties, beleid, schema's, mappings en dienstregistraties ondersteunen versiebeheer en audit.
 - voor bronconfiguratie zijn afspraken vastgelegd over publicatie, validatie, versiebeheer, geldigheid en actualiteit. Bij een gegevensverwerking is herleidbaar welke configuratie is toegepast.
 - overeengekomen processen regelen incidenten, kwetsbaarheden en wijzigingen.
+- iedere component houdt een actuele inventaris bij van cryptografische toepassingen, gegevens en communicatiekanalen die daarmee worden beschermd, cryptografische afhankelijkheden en betrokken leveranciers.
+- de beheerprocessen omvatten periodieke beoordeling van quantumrisico's, een risicogestuurd migratieplan, budgettering, testen, terugrol, uitfasering en periodieke herijking.
 - de inrichting ondersteunt wettelijke verplichtingen voor inzage en verantwoording.
 - afhankelijkheden van tijdelijke programmavoorzieningen hebben een plan voor overdracht of uitfasering.
 

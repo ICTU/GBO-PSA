@@ -19,5 +19,6 @@ Voor alle interactiepatronen gelden de volgende eisen:
 - alle patronen gebruiken dezelfde generieke autorisatieketen, met patroon- of dienstspecifiek beleid.
 - expliciete, beheerde functies buiten het bronsysteem voeren semantische en protocoltransformaties uit.
 - iedere gegevensuitwisseling is over de hele keten herleidbaar.
+- ieder patroon gebruikt een beheerd en vervangbaar cryptografisch profiel dat past bij de risicoklasse en vereiste vertrouwelijkheidsduur. De keten ondersteunt een afgestemde migratie naar aangewezen quantumveilige cryptografie zonder ongecontroleerde terugval naar een zwakker profiel.
 - beleid, schema's, mappings of configuratie leggen afwijkingen en patroonafhankelijke eisen vast, niet hardgecodeerde implementatielogica.
 - waar een kanaalvoorziening bronspecifieke verwerking uitvoert, gebruikt deze daarvoor de bronconfiguratie die onder verantwoordelijkheid van de bronhouder wordt beheerd.
