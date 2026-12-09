@@ -1146,7 +1146,7 @@
 <h1 id="change-log">Change Log<a class="headerlink" href="#change-log" title="Permanent link">&para;</a></h1>
 <h2 id="change-log-v084">Change Log v0.8.4<a class="headerlink" href="#change-log-v084" title="Permanent link">&para;</a></h2>
 <p>Van: versie <a href="https://ictu.github.io/GBO-PSA/0.8.3/"><strong>0.8.3</strong></a> (oktober 2026) → Naar: versie <strong>0.8.4</strong> (november 2026)</p>
-<p>Deze versie brengt de PSA terminologisch en qua verantwoordelijkheidsverdeling in lijn met versie 0.9.6 van het globaal ontwerp. De architectuurrichting is niet gewijzigd.</p>
+<p>Deze versie brengt de PSA terminologisch en qua verantwoordelijkheidsverdeling in lijn met versie 0.9.6 van het globaal ontwerp. Daarnaast zijn kaders, principes, eisen en open besluiten toegevoegd voor de migratie naar post-quantumcryptografie.</p>
 <h3 id="samenvatting-in-een-oogopslag">Samenvatting in één oogopslag<a class="headerlink" href="#samenvatting-in-een-oogopslag" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1184,6 +1184,18 @@
 <td>EUDI-Wallet</td>
 <td>De optionele voorziening voor PubEAA-uitgifte is onderscheiden van de juridisch verantwoordelijke bronhouder. Presentatie via OpenID4VP valt buiten deze uitgiftevoorziening.</td>
 </tr>
+<tr>
+<td>Post-quantumcryptografie</td>
+<td>De PSA stelt eisen aan cryptografische wendbaarheid, inventarisatie, quantumrisicoclassificatie, profielmigratie en langdurige controleerbaarheid van cryptografisch bewijs.</td>
+</tr>
+<tr>
+<td>Open besluiten</td>
+<td>Drie besluiten zijn toegevoegd voor PQC-governance en migratieplanning, cryptografische profielen en externe ketenafhankelijkheden.</td>
+</tr>
+<tr>
+<td>Realisatiestrategie</td>
+<td>De werkpakketten, betrokken partijen, beheerobjecten en fasering bevatten nu de ketenbrede voorbereiding op en uitvoering van de PQC-migratie.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="terminologie-en-begrippen">Terminologie en begrippen<a class="headerlink" href="#terminologie-en-begrippen" title="Permanent link">&para;</a></h3>
@@ -1192,6 +1204,26 @@
 <p>De naam <strong>GBO-basis</strong> blijft behouden als afgesproken naam van het overkoepelende basiswerkpakket. De werkpakketten EUDI-Wallet, OOTS en DvTP zijn beschreven als kanaalwerkpakketten die de afspraken en voorzieningen voor een specifiek kanaal uitwerken.</p>
 <h3 id="oots-en-eudi-wallet">OOTS en EUDI-Wallet<a class="headerlink" href="#oots-en-eudi-wallet" title="Permanent link">&para;</a></h3>
 <p>De beschrijving van OOTS maakt nu onderscheid tussen OOTS-EDM voor Europese verzoek- en antwoordberichten en SDG-EDM voor de semantische beschrijving van bewijsgegevens. De rol van bNC SDG bij het publiceren van bewijsdiensten is toegevoegd. Voor EUDI-Wallet is verduidelijkt dat de bronhouder verantwoordelijk blijft voor PubEAA-uitgifte en dat de optionele uitgiftevoorziening niet bij de latere presentatie via OpenID4VP betrokken is.</p>
+<h3 id="post-quantumcryptografie">Post-quantumcryptografie<a class="headerlink" href="#post-quantumcryptografie" title="Permanent link">&para;</a></h3>
+<p>De PSA houdt rekening met de quantumdreiging en de Rijksbrede en Europese routekaarten voor migratie naar post-quantumcryptografie:</p>
+<ul>
+<li><strong>D-10</strong> is uitgebreid tot <em>Privacy, security en cryptografische wendbaarheid by design</em>. Per functie moeten onder meer de vertrouwelijkheidsduur, quantumdreiging, cryptografische toepassingen, ketenafhankelijkheden en het migratiepad worden beschreven.</li>
+<li><strong>D-04</strong> verlangt dat cryptografische algoritmen, protocollen en implementaties vervangbaar zijn zonder wijziging van functionele koppelvlakken of bedrijfslogica.</li>
+<li><strong>D-12</strong> verlangt een actuele cryptografie-inventaris, periodieke quantumrisicobeoordeling en geteste migratie-, terugrol- en uitfaseringsprocedures.</li>
+<li>De architectuurprincipes voor vertrouwen, open standaarden, onweerlegbaarheid en vervangbaarheid zijn aangevuld met eisen voor cryptografische profielmigratie en langdurige controleerbaarheid.</li>
+<li>F1, F3, F5, F7 en F8 bevatten aanvullende eisen voor quantumveilige vertrouwensfuncties, vervangbare transport- en berichtbeveiliging, blijvende verifieerbaarheid, expliciete externe afhankelijkheden en cryptografisch assetmanagement.</li>
+<li>S01 en S03 tot en met S09, met uitzondering van S10, en S11 zijn aangevuld voor de cryptografische toepassingen binnen hun verantwoordelijkheid. S02 en S10 zijn inhoudelijk niet gewijzigd voor post-quantumcryptografie.</li>
+<li>De gemeenschappelijke eisen voor de interactiepatronen verlangen een beheerd en vervangbaar cryptografisch profiel en een afgestemde ketenmigratie zonder ongecontroleerde terugval naar een zwakker profiel.</li>
+</ul>
+<p>De PSA legt geen eigen cryptografische algoritmen vast. De concrete invulling volgt actuele profielen van de bevoegde nationale en Europese instanties.</p>
+<h3 id="open-besluiten-en-realisatiestrategie">Open besluiten en realisatiestrategie<a class="headerlink" href="#open-besluiten-en-realisatiestrategie" title="Permanent link">&para;</a></h3>
+<p>Aan het besluitregister zijn toegevoegd:</p>
+<ul>
+<li><strong>B-20 — PQC-governance, risicoclassificatie en migratiepad</strong>;</li>
+<li><strong>B-21 — Cryptografische profielen en overgangsstrategie</strong>;</li>
+<li><strong>B-22 — Externe PQC-ketenafhankelijkheden</strong>.</li>
+</ul>
+<p>De realisatiestrategie behandelt de PQC-migratie als ketenbrede veranderopgave. De vier werkpakketten bevatten aanvullende resultaten en afhankelijkheden voor cryptografische inventarisatie, risicoclassificatie, profielmigratie en afstemming met externe stelsels. De impactbeschrijvingen voor bronhouders, QTSP's, de Basisinrichting OOTS en private dienstverleners zijn hierop aangevuld. De fasering sluit aan op de mijlpalen uit de Rijksbrede Quantumstrategie voor gebruiksscenario's met een hoog en gemiddeld risico.</p>
 <hr />
 <h2 id="change-log-v083">Change Log v0.8.3<a class="headerlink" href="#change-log-v083" title="Permanent link">&para;</a></h2>
 <p>Van: versie <a href="https://ictu.github.io/GBO-PSA/0.8.2/"><strong>0.8.2</strong></a> (september 2026) → Naar: versie <strong>0.8.3</strong> (oktober 2026)</p>

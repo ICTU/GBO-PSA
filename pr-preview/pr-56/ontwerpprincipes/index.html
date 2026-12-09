@@ -1141,7 +1141,7 @@
 <tr>
 <td><strong>D-04</strong></td>
 <td>Modulair en ontkoppeld</td>
-<td>Iedere functionele component heeft één duidelijke verantwoordelijkheid en een gedocumenteerd koppelvlak. Vervanging van een component vereist geen wijzigingen buiten dat koppelvlak.</td>
+<td>Iedere functionele component heeft één duidelijke verantwoordelijkheid en een gedocumenteerd koppelvlak. Vervanging van een component vereist geen wijzigingen buiten dat koppelvlak.<br>Cryptografische algoritmen, protocollen en implementaties zijn vervangbaar zonder wijziging van de functionele koppelvlakken of bedrijfslogica.</td>
 </tr>
 <tr>
 <td><strong>D-05</strong></td>
@@ -1170,8 +1170,8 @@
 </tr>
 <tr>
 <td><strong>D-10</strong></td>
-<td>Privacy en security by design</td>
-<td>Het ontwerp beschrijft per functie de gegevensclassificatie, dreigingen, maatregelen, logging, bewaartermijnen en verantwoordelijkheden.</td>
+<td>Privacy, security en cryptografische wendbaarheid by design</td>
+<td>Het ontwerp beschrijft per functie de gegevensclassificatie en vereiste vertrouwelijkheidsduur, dreigingen waaronder de quantumdreiging, gebruikte cryptografische functies en ketenafhankelijkheden, maatregelen, logging, bewaartermijnen en verantwoordelijkheden.<br>Cryptografische mechanismen zijn inventariseerbaar en met beheersbare impact vervangbaar. Voor quantumkwetsbare toepassingen bestaat een risicogestuurd migratiepad naar door de bevoegde overheid aangewezen quantumveilige standaarden.</td>
 </tr>
 <tr>
 <td><strong>D-11</strong></td>
@@ -1181,7 +1181,7 @@
 <tr>
 <td><strong>D-12</strong></td>
 <td>Aantoonbare veiligheid</td>
-<td>Deelnemers en gedeelde voorzieningen tonen aan dat zij aan de toepasselijke beveiligingsnormen voldoen.<br>Aansluit- en beheerafspraken omvatten audits, testen, kwetsbaarheidsbeheer, analyses van Single Points of Failure (SPOF) en incidentafhandeling.</td>
+<td>Deelnemers en gedeelde voorzieningen tonen aan dat zij aan de toepasselijke beveiligingsnormen voldoen.<br>Aansluit- en beheerafspraken omvatten audits, testen, kwetsbaarheidsbeheer, analyses van Single Points of Failure (SPOF), incidentafhandeling, een actuele cryptografie-inventaris, periodieke beoordeling van quantumrisico's en geteste migratie-, terugrol- en uitfaseringsprocedures. Ook de gereedheid en afhankelijkheden van leveranciers zijn aantoonbaar.</td>
 </tr>
 <tr>
 <td><strong>D-13</strong></td>
@@ -1203,6 +1203,9 @@
 <li>de bronontsluiting kan autorisatiebeslissingen op gegevensniveau afdwingen.</li>
 <li>schema's en wijzigingen ondersteunen versiebeheer.</li>
 <li>beveiliging en authenticatie sluiten aan op de geldende overheidsprofielen.</li>
+<li>het cryptografische profiel is versieerbaar en ondersteunt beheerste migratie zonder wijziging van het functionele API-contract.</li>
+<li>profielonderhandeling en overgangsmechanismen voorkomen terugval naar een ongewenst zwakker cryptografisch profiel.</li>
+<li>conformiteits- en interoperabiliteitstests omvatten de ondersteunde cryptografische profielen en de overgang daartussen.</li>
 <li>logging en foutafhandeling volgen een gestandaardiseerde werkwijze.</li>
 <li>de referentievertaallaag ondersteunt bronhouders die het gekozen profiel nog niet rechtstreeks kunnen aanbieden.</li>
 </ul>
