@@ -1,5 +1,64 @@
 # Change Log
 
+## Change Log v0.8.4
+
+Van: versie [**0.8.3**](https://ictu.github.io/GBO-PSA/0.8.3/) (oktober 2026) → Naar: versie **0.8.4** (november 2026)
+
+Deze versie brengt de PSA terminologisch en qua verantwoordelijkheidsverdeling in lijn met versie 0.9.6 van het globaal ontwerp. Daarnaast zijn kaders, principes, eisen en open besluiten toegevoegd voor de migratie naar post-quantumcryptografie.
+
+### Samenvatting in één oogopslag
+
+| Onderdeel | Aard van de wijziging |
+| --- | --- |
+| Terminologie en status | GBO verwijst uitsluitend naar het programma. De voorgestelde oplossing heet het **bronontsluitingsmodel**, met een **decentrale bronontsluiting** en **kanaalvoorzieningen**. |
+| Begrippen | De PSA verwijst naar de centrale begrippenlijst van het globaal ontwerp en definieert begrippen niet afzonderlijk. |
+| Functies en componenten | **GBO-configuratie** en **GBO-vertaallaag** zijn vervangen door **bronconfiguratie** en **referentievertaallaag**. De afgesproken werkpakketnaam **GBO-basis** blijft gehandhaafd. |
+| Werkpakketten | EUDI-Wallet, OOTS en DvTP zijn als **kanaalwerkpakketten** gepositioneerd. |
+| Verantwoordelijkheden | Technische handelingen zijn toegeschreven aan bronhouders, kanaalvoorzieningen, afsprakenstelsels of beheerorganisaties in plaats van aan GBO als geheel. |
+| OOTS | De Basisinrichting OOTS verzorgt protocolvertaling en Europese proces- en transportfuncties. De optionele OOTS-adapter verzorgt, indien geconfigureerd, semantische mapping naar **SDG-EDM**. Publicatie van bewijsdiensten via bNC SDG valt buiten het bronontsluitingsmodel. |
+| EUDI-Wallet | De optionele voorziening voor PubEAA-uitgifte is onderscheiden van de juridisch verantwoordelijke bronhouder. Presentatie via OpenID4VP valt buiten deze uitgiftevoorziening. |
+| Post-quantumcryptografie | De PSA stelt eisen aan cryptografische wendbaarheid, inventarisatie, quantumrisicoclassificatie, profielmigratie en langdurige controleerbaarheid van cryptografisch bewijs. |
+| Open besluiten | Drie besluiten zijn toegevoegd voor PQC-governance en migratieplanning, cryptografische profielen en externe ketenafhankelijkheden. |
+| Realisatiestrategie | De werkpakketten, betrokken partijen, beheerobjecten en fasering bevatten nu de ketenbrede voorbereiding op en uitvoering van de PQC-migratie. |
+
+### Terminologie en begrippen
+
+Aan de inleiding is een paragraaf **Terminologie en begrippen** toegevoegd. Deze legt de status van het programma en het bronontsluitingsmodel vast en verwijst voor alle definities naar de begrippenlijst van het globaal ontwerp. PSA-specifieke begrippen worden eveneens in die centrale begrippenlijst onderhouden.
+
+### Werkpakketten
+
+De naam **GBO-basis** blijft behouden als afgesproken naam van het overkoepelende basiswerkpakket. De werkpakketten EUDI-Wallet, OOTS en DvTP zijn beschreven als kanaalwerkpakketten die de afspraken en voorzieningen voor een specifiek kanaal uitwerken.
+
+### OOTS en EUDI-Wallet
+
+De beschrijving van OOTS maakt nu onderscheid tussen OOTS-EDM voor Europese verzoek- en antwoordberichten en SDG-EDM voor de semantische beschrijving van bewijsgegevens. De rol van bNC SDG bij het publiceren van bewijsdiensten is toegevoegd. Voor EUDI-Wallet is verduidelijkt dat de bronhouder verantwoordelijk blijft voor PubEAA-uitgifte en dat de optionele uitgiftevoorziening niet bij de latere presentatie via OpenID4VP betrokken is.
+
+### Post-quantumcryptografie
+
+De PSA houdt rekening met de quantumdreiging en de Rijksbrede en Europese routekaarten voor migratie naar post-quantumcryptografie:
+
+* **D-10** is uitgebreid tot *Privacy, security en cryptografische wendbaarheid by design*. Per functie moeten onder meer de vertrouwelijkheidsduur, quantumdreiging, cryptografische toepassingen, ketenafhankelijkheden en het migratiepad worden beschreven.
+* **D-04** verlangt dat cryptografische algoritmen, protocollen en implementaties vervangbaar zijn zonder wijziging van functionele koppelvlakken of bedrijfslogica.
+* **D-12** verlangt een actuele cryptografie-inventaris, periodieke quantumrisicobeoordeling en geteste migratie-, terugrol- en uitfaseringsprocedures.
+* De architectuurprincipes voor vertrouwen, open standaarden, onweerlegbaarheid en vervangbaarheid zijn aangevuld met eisen voor cryptografische profielmigratie en langdurige controleerbaarheid.
+* F1, F3, F5, F7 en F8 bevatten aanvullende eisen voor quantumveilige vertrouwensfuncties, vervangbare transport- en berichtbeveiliging, blijvende verifieerbaarheid, expliciete externe afhankelijkheden en cryptografisch assetmanagement.
+* S01 en S03 tot en met S09, met uitzondering van S10, en S11 zijn aangevuld voor de cryptografische toepassingen binnen hun verantwoordelijkheid. S02 en S10 zijn inhoudelijk niet gewijzigd voor post-quantumcryptografie.
+* De gemeenschappelijke eisen voor de interactiepatronen verlangen een beheerd en vervangbaar cryptografisch profiel en een afgestemde ketenmigratie zonder ongecontroleerde terugval naar een zwakker profiel.
+
+De PSA legt geen eigen cryptografische algoritmen vast. De concrete invulling volgt actuele profielen van de bevoegde nationale en Europese instanties.
+
+### Open besluiten en realisatiestrategie
+
+Aan het besluitregister zijn toegevoegd:
+
+* **B-20 — PQC-governance, risicoclassificatie en migratiepad**;
+* **B-21 — Cryptografische profielen en overgangsstrategie**;
+* **B-22 — Externe PQC-ketenafhankelijkheden**.
+
+De realisatiestrategie behandelt de PQC-migratie als ketenbrede veranderopgave. De vier werkpakketten bevatten aanvullende resultaten en afhankelijkheden voor cryptografische inventarisatie, risicoclassificatie, profielmigratie en afstemming met externe stelsels. De impactbeschrijvingen voor bronhouders, QTSP's, de Basisinrichting OOTS en private dienstverleners zijn hierop aangevuld. De fasering sluit aan op de mijlpalen uit de Rijksbrede Quantumstrategie voor gebruiksscenario's met een hoog en gemiddeld risico.
+
+---
+
 ## Change Log v0.8.3
 
 Van: versie [**0.8.2**](https://ictu.github.io/GBO-PSA/0.8.2/) (september 2026) → Naar: versie **0.8.3** (oktober 2026)
